@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+
+# Local runtime files (user-specific / may contain notification text)
+config.json
+*.log
+forwarder.log*

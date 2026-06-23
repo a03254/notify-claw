@@ -1,0 +1,16 @@
+{
+  "channel": "openclaw-weixin",
+  "target": "auto",
+  "openclaw_entry": "",
+  "node_bin": "node",
+  "poll_interval_seconds": 2.0,
+  "forward_backlog_on_start": false,
+  "dedup_window_seconds": 300,
+  "max_body_chars": 1500,
+  "message_template": "🔔 {app}\n{title}\n{body}",
+  "app_denylist": ["微信", "WeChat", "Weixin", "WeCom", "企业微信", "OpenClaw", "clawbot"],
+  "app_allowlist": [],
+  "send_timeout_seconds": 45,
+  "send_retries": 2,
+  "log_level": "INFO"
+}
