@@ -52,6 +52,9 @@ log = logging.getLogger("clawbot")
 
 _LOCK_SOCK = None
 
+# Prevent a console window from flashing when we spawn node.exe under pythonw.exe.
+_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
 
 def acquire_single_instance(port: int = 48999) -> bool:
     """Bind a loopback port as a cross-process lock; returns False if another
@@ -266,6 +269,7 @@ class Sender(threading.Thread):
                 encoding="utf-8",
                 errors="replace",
                 timeout=int(self.cfg.get("send_timeout_seconds", 45)),
+                creationflags=_NO_WINDOW,
             )
         except subprocess.TimeoutExpired:
             return False, "timeout"
